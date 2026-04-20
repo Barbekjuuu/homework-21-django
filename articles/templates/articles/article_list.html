@@ -1,0 +1,38 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista artykułów</title>
+    <link rel="stylesheet" href="{% static 'articles/style.css' %}">
+</head>
+<body>
+        <h1>Lista artykułów</h1>
+    
+    <!-- FORMUŁARZ WYSZUKIWANIA – Zadanie 10 -->
+    <form method="get">
+        <input type="text" name="q" placeholder="Wpisz tytuł artykułu..." value="{{ request.GET.q }}">
+        <button type="submit">Szukaj</button>
+    </form>
+
+    
+    <ul>
+    {% for article in articles %}
+        <li>
+            <strong>{{ article.title }}</strong>
+            
+            <!-- NOWOŚĆ! tylko jeśli artykuł ma mniej niż 3 dni -->
+            {% if article.published_date|timesince <= "3 days" %}
+                <span style="color: red; font-weight: bold;"> NOWOŚĆ!</span>
+            {% endif %}
+            
+            <br>
+            <small>Opublikowano: {{ article.published_date|date:"d.m.Y H:i" }}</small>
+        </li>
+    {% empty %}
+        <li>Brak opublikowanych artykułów.</li>
+    {% endfor %}
+    </ul>
+</body>
+</html>

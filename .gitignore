@@ -1,0 +1,26 @@
+# Django
+*.sqlite3
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+
+# Logi i media
+*.log
+media/
+
+# Pliki środowiskowe
+.env
+.env.local
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# Windows
+Thumbs.db
+ehthumbs.db

@@ -1,0 +1,26 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Szczegóły kategorii</title>
+    <link rel="stylesheet" href="{% static 'articles/style.css' %}">
+</head>
+<body>
+    <h1>Szczegóły kategorii</h1>
+    
+    <h2>{{ category.name }}</h2>
+    
+    <h3>Artykuły w tej kategorii:</h3>
+    <ul>
+    {% for article in category.article_set.all %}
+        <li>{{ article.title }}</li>
+    {% empty %}
+        <li>Brak artykułów w tej kategorii.</li>
+    {% endfor %}
+    </ul>
+    
+    <p><a href="/categories/">← Wróć do listy kategorii</a></p>
+</body>
+</html>
